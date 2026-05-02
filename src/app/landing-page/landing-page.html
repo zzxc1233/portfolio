@@ -1,0 +1,101 @@
+<app-navbar></app-navbar>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero-section" aria-label="Introduction">
+  <div class="hero-container">
+    <div class="hero-text">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Champ</h1>
+      <h2 class="hero-title">Junior Full-Stack Developer</h2>
+      <p class="hero-desc">
+        Passionate about building scalable web applications and RESTful APIs. Eager to contribute to
+        a dynamic development team while continuously improving technical and problem-solving
+        skills.
+      </p>
+      <div class="hero-actions">
+        <app-button href="#projects" variant="primary">View Projects</app-button>
+        <app-button href="#contact" variant="outline">Contact Me</app-button>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <img
+        class="hero-avatar"
+        src="/profile.png"
+        alt="Tanit Diyaem – Junior Full-Stack Developer profile photo"
+        width="300"
+        height="300"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / SKILLS SECTION -->
+<section id="about" class="about-section" aria-label="About me and skills">
+  <div class="section-container">
+    <app-section-header label="About Me" title="My Skills & Background"></app-section-header>
+    <p class="about-bio">
+      Junior Full-Stack Developer with a strong foundation in JavaScript, React, and Node.js.
+      Passionate about building scalable web applications and RESTful APIs. Eager to contribute to a
+      dynamic development team while continuously improving technical and problem-solving skills.
+    </p>
+    <div class="skills-grid">
+      @for (section of skillSections; track section.category) {
+        <app-skill-card
+          [icon]="section.icon"
+          [category]="section.category"
+          [skills]="section.skills"
+        ></app-skill-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects" class="projects-section" aria-label="Projects">
+  <div class="section-container">
+    <app-section-header label="Projects" title="Things I've Built"></app-section-header>
+    @for (project of projects; track project.number) {
+      <app-project-card
+        [title]="project.title"
+        [description]="project.description"
+        [imageSrc]="project.imageSrc"
+        [imageAlt]="project.imageAlt"
+        [features]="project.features"
+        [stack]="project.stack"
+        [links]="project.links"
+        [reverse]="project.reverse ?? false"
+      ></app-project-card>
+    }
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section" aria-label="Contact information">
+  <div class="section-container">
+    <app-section-header label="Contact" title="Let's Work Together"></app-section-header>
+    <p class="contact-desc">
+      I'm currently open to new opportunities. Whether you have a question or just want to say hi,
+      feel free to reach out!
+    </p>
+    <div class="contact-grid">
+      @for (contact of contacts; track contact.label) {
+        <app-contact-card
+          [icon]="contact.icon"
+          [label]="contact.label"
+          [value]="contact.value"
+          [href]="contact.href ?? ''"
+          [external]="contact.external ?? false"
+        ></app-contact-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <span class="footer-name">Tanit Diyaem</span>
+    <span class="footer-copy">© 2025 · Built with Angular.</span>
+  </div>
+</footer>
