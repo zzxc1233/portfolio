@@ -1,0 +1,67 @@
+/* Make the host element transparent in layout so it doesn't add an extra wrapper div */
+:host.btn-host {
+  display: contents;
+}
+
+.btn {
+  display: inline-block;
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s, transform 0.2s, border-color 0.2s, color 0.2s, background 0.2s;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Sizes */
+.btn--md {
+  font-size: 15px;
+  padding: 0.75rem 1.75rem;
+}
+
+.btn--sm {
+  font-size: 13px;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+}
+
+/* Variants */
+.btn--primary {
+  background: linear-gradient(135deg, #4e7bee, #1e29a8);
+  color: #fff;
+}
+.btn--primary:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  background: transparent;
+  color: #c8cedd;
+  border: 1.5px solid #565f7e;
+}
+.btn--outline:hover {
+  border-color: #4e7bee;
+  color: #4e7bee;
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  background: rgba(78, 123, 238, 0.08);
+  color: #8b93b0;
+  border: 1px solid rgba(78, 123, 238, 0.2);
+  font-weight: 600;
+}
+.btn--ghost:hover {
+  background: rgba(78, 123, 238, 0.18);
+  color: #c8cedd;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}

@@ -1,0 +1,294 @@
+/* ================================================
+   LANDING PAGE – layout & page-level styles only
+   Component-specific styles live in each component's CSS
+   ================================================ */
+
+/* ---------- SHARED SECTION LAYOUT ---------- */
+.section-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ---------- NAVBAR OVERRIDES (fixed positioning) ---------- */
+:host ::ng-deep .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(7, 12, 27, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(78, 123, 238, 0.12);
+}
+
+/* ================================================
+   HERO SECTION
+   ================================================ */
+.hero-section {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(78, 123, 238, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 580px;
+}
+
+.hero-greeting {
+  color: #4e7bee;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.5rem 0;
+}
+
+.hero-name {
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 64px;
+  margin: 0 0 0.5rem 0;
+  background: linear-gradient(90deg, #c8cedd 0%, #8b93b0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-title {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  color: #4e7bee;
+  margin: 0 0 1.25rem 0;
+}
+
+.hero-desc {
+  font-size: 16px;
+  line-height: 26px;
+  color: #565f7e;
+  margin: 0 0 2rem 0;
+  max-width: 500px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Avatar */
+.hero-image-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(78, 123, 238, 0.3) 0%, transparent 65%);
+  border-radius: 50%;
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.hero-avatar {
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(78, 123, 238, 0.4);
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+/* Scroll hint */
+.hero-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #565f7e;
+  font-size: 13px;
+  margin-top: 4rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  padding: 0 2rem;
+}
+
+.scroll-dot {
+  width: 6px;
+  height: 6px;
+  background: #4e7bee;
+  border-radius: 50%;
+  display: inline-block;
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ================================================
+   ABOUT / SKILLS SECTION
+   ================================================ */
+.about-section {
+  padding: 6rem 2rem;
+}
+
+.about-bio {
+  font-size: 16px;
+  line-height: 26px;
+  color: #565f7e;
+  max-width: 640px;
+  margin: -1.5rem 0 3rem 0;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ================================================
+   PROJECTS SECTION
+   ================================================ */
+.projects-section {
+  padding: 6rem 2rem;
+  position: relative;
+}
+
+.projects-section::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(78, 123, 238, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ================================================
+   CONTACT SECTION
+   ================================================ */
+.contact-section {
+  padding: 6rem 2rem;
+  border-top: 1px solid rgba(78, 123, 238, 0.1);
+}
+
+.contact-desc {
+  font-size: 16px;
+  line-height: 26px;
+  color: #565f7e;
+  max-width: 520px;
+  margin: -1.5rem 0 3rem 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+/* ================================================
+   FOOTER
+   ================================================ */
+.footer {
+  padding: 2rem;
+  border-top: 1px solid rgba(78, 123, 238, 0.1);
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: #c8cedd;
+}
+
+.footer-copy {
+  font-size: 13px;
+  color: #565f7e;
+}
+
+/* ================================================
+   RESPONSIVE
+   ================================================ */
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 2.5rem;
+  }
+
+  .hero-name { font-size: 40px; line-height: 48px; }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-avatar {
+    width: 200px;
+    height: 200px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-scroll-hint {
+    display: none;
+  }
+}

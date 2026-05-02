@@ -1,3 +1,108 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* Import Mona Sans from CDN */
+@import url('https://fonts.cdnfonts.com/css/mona-sans');
+
+@theme {
+  --color-brand-gray-0: #070c1b;
+  --color-brand-gray-100: #21263f;
+  --color-brand-gray-200: #565f7e;
+  --color-brand-gray-300: #8b93b0;
+  --color-brand-gray-400: #c8cedd;
+
+  --color-brand-blue-100: #4e7bee;
+  --color-brand-blue-200: #1e29a8;
+  --color-brand-blue-300: #0c1580;
+  --color-brand-green: #00a372;
+  --color-brand-red: #e5364b;
+
+  --font-sans: 'Mona Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    background-color: #070c1b;
+    margin: 0 auto;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--color-brand-gray-0);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    box-sizing: border-box;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  .nav-link {
+    font-weight: 600;
+    font-size: 15px;
+    color: #8b93b0;
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-link:hover {
+    color: #c8cedd;
+  }
+}
+
+@layer utilities {
+  .headline-1 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 64px;
+  }
+
+  .headline-2 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .headline-3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .headline-4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .body-1 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .body-2 {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .body-3 {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+  }
+}

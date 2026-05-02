@@ -1,0 +1,13 @@
+<ng-template #label>
+  <ng-content></ng-content>
+</ng-template>
+
+@if (href) {
+  <a [href]="href" [target]="target" [rel]="target === '_blank' ? 'noopener noreferrer' : ''" [class]="classes">
+    <ng-container [ngTemplateOutlet]="label"></ng-container>
+  </a>
+} @else {
+  <button [class]="classes" [disabled]="disabled" type="button">
+    <ng-container [ngTemplateOutlet]="label"></ng-container>
+  </button>
+}

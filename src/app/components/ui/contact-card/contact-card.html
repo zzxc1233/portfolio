@@ -1,0 +1,11 @@
+<article class="contact-card">
+  <span class="contact-icon" aria-hidden="true">{{ icon }}</span>
+  <span class="contact-label">{{ label }}</span>
+  @if (href) {
+    <a [href]="href" [target]="external ? '_blank' : '_self'" [rel]="external ? 'noopener noreferrer' : ''" class="contact-value contact-value--link">
+      {{ value }}
+    </a>
+  } @else {
+    <span class="contact-value">{{ value }}</span>
+  }
+</article>

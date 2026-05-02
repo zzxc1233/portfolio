@@ -1,0 +1,9 @@
+<article class="skill-card">
+  <div class="skill-icon" aria-hidden="true">{{ icon }}</div>
+  <h3 class="skill-category">{{ category }}</h3>
+  <div class="skill-tags">
+    @for (skill of skills; track skill) {
+      <app-tag variant="skill">{{ skill }}</app-tag>
+    }
+  </div>
+</article>

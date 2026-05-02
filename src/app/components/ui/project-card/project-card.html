@@ -1,0 +1,31 @@
+<article class="project-card" [class.project-card--reverse]="reverse">
+  <div class="project-image-wrap">
+    <img class="project-img" [src]="imageSrc" [alt]="imageAlt" loading="lazy" />
+    <div class="project-img-overlay" aria-hidden="true"></div>
+  </div>
+  <div class="project-info">
+    <span class="project-number" aria-hidden="true">{{ number }}</span>
+    <h3 class="project-title">{{ title }}</h3>
+    <p class="project-desc">{{ description }}</p>
+
+    <div class="project-features" role="list" aria-label="Project features">
+      @for (feature of features; track feature) {
+        <app-tag variant="feature">{{ feature }}</app-tag>
+      }
+    </div>
+
+    <div class="project-stack" role="list" aria-label="Tech stack">
+      @for (tech of stack; track tech) {
+        <app-tag variant="stack">{{ tech }}</app-tag>
+      }
+    </div>
+
+    <div class="project-links">
+      @for (link of links; track link.label) {
+        <app-button [href]="link.href" [variant]="link.variant ?? 'ghost'" size="sm" target="_blank">
+          {{ link.label }}
+        </app-button>
+      }
+    </div>
+  </div>
+</article>

@@ -1,0 +1,30 @@
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+}
+
+/* Skill tag - used in About section */
+.tag--skill {
+  background: rgba(78, 123, 238, 0.1);
+  color: #8b93b0;
+  border: 1px solid rgba(78, 123, 238, 0.2);
+  font-size: 13px;
+}
+
+/* Feature tag - green, used to highlight project features */
+.tag--feature {
+  color: #00a372;
+  background: rgba(0, 163, 114, 0.1);
+  border: 1px solid rgba(0, 163, 114, 0.25);
+  font-weight: 600;
+}
+
+/* Stack tag - used for tech stack in project cards */
+.tag--stack {
+  color: #8b93b0;
+  background: rgba(33, 38, 63, 0.7);
+  border: 1px solid rgba(78, 123, 238, 0.2);
+}

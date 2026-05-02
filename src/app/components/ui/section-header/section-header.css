@@ -1,0 +1,16 @@
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #4e7bee;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 44px;
+  color: #c8cedd;
+  margin: 0 0 2.5rem 0;
+}
